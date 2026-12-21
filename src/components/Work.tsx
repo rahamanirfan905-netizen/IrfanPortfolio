@@ -17,7 +17,7 @@ const projects = [
       "ChromaDB vector storage for similarity-based passage retrieval.",
       "Gemini API answers with page-level citations grounded in source documents.",
     ],
-    image: "/images/chat-with-docs.svg",
+    image: `${import.meta.env.BASE_URL}images/chat-with-docs.svg`,
     alt: "Chat with Docs – AI-Powered PDF Question-Answering Application",
   },
   {
@@ -30,7 +30,7 @@ const projects = [
       "Pinch-to-draw interactions, motion smoothing, and multicolor drawing.",
       "Undo, canvas clearing, PNG export, and camera permission handling.",
     ],
-    image: "/images/air-draw.svg",
+    image: `${import.meta.env.BASE_URL}images/air-draw.svg`,
     alt: "Air Draw v2.3 – Gesture-Controlled Drawing Application",
   },
 ];

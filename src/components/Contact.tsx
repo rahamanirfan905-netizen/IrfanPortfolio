@@ -45,7 +45,9 @@ const Contact = () => {
               GitHub <MdArrowOutward />
             </a>
             <a
-              href="/#"
+              href="https://rahamanirfan905-netizen.github.io/IrfanPortfolio/"
+              target="_blank"
+              rel="noreferrer"
               data-cursor="disable"
               className="contact-social"
             >

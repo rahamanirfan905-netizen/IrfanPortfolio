@@ -70,7 +70,12 @@ const SocialIcons = () => {
           </a>
         </span>
         <span>
-          <a href="/#" aria-label="Portfolio">
+          <a
+            href="https://rahamanirfan905-netizen.github.io/IrfanPortfolio/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Portfolio"
+          >
             <FaGlobe />
           </a>
         </span>
