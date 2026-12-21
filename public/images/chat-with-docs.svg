@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#2a124d" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#130b1c" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#0b080c" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c481ff"/>
+      <stop offset="100%" stop-color="#7f40ff"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" rx="18" fill="url(#bgGlow)"/>
+  <rect x="1" y="1" width="798" height="448" rx="17" fill="none" stroke="#c481ff" stroke-opacity="0.18" stroke-width="2"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90"/>
+    <line x1="0" y1="180" x2="800" y2="180"/>
+    <line x1="0" y1="270" x2="800" y2="270"/>
+    <line x1="0" y1="360" x2="800" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="450"/>
+    <line x1="320" y1="0" x2="320" y2="450"/>
+    <line x1="480" y1="0" x2="480" y2="450"/>
+    <line x1="640" y1="0" x2="640" y2="450"/>
+  </g>
+
+  <!-- Connection paths (PDF -> Vector DB -> AI Answer) -->
+  <g fill="none" stroke="url(#accentGrad)" stroke-width="2.5" stroke-opacity="0.7" stroke-dasharray="6 6">
+    <path d="M250 175 C 310 175, 310 225, 355 225"/>
+    <path d="M250 260 C 305 260, 315 225, 355 225"/>
+    <path d="M445 225 C 495 225, 495 190, 535 190"/>
+    <path d="M445 225 C 495 225, 495 275, 535 275"/>
+  </g>
+
+  <!-- Stacked PDF Document Card -->
+  <g transform="translate(80, 105)">
+    <rect x="-14" y="14" width="170" height="220" rx="14" fill="#1b1128" stroke="#7f40ff" stroke-opacity="0.3" stroke-width="1.5"/>
+    <rect x="0" y="0" width="170" height="220" rx="14" fill="url(#cardGrad)" stroke="#c481ff" stroke-opacity="0.45" stroke-width="1.5"/>
+    <rect x="20" y="22" width="44" height="22" rx="6" fill="url(#accentGrad)"/>
+    <text x="42" y="37" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#0b080c" text-anchor="middle">PDF</text>
+    <rect x="20" y="64" width="130" height="8" rx="4" fill="#ffffff" fill-opacity="0.45"/>
+    <rect x="20" y="82" width="110" height="8" rx="4" fill="#ffffff" fill-opacity="0.25"/>
+    <rect x="20" y="100" width="124" height="8" rx="4" fill="#c481ff" fill-opacity="0.55"/>
+    <rect x="20" y="118" width="96" height="8" rx="4" fill="#ffffff" fill-opacity="0.22"/>
+    <rect x="20" y="144" width="130" height="30" rx="6" fill="#7f40ff" fill-opacity="0.22" stroke="#c481ff" stroke-opacity="0.5" stroke-width="1"/>
+    <rect x="30" y="155" width="98" height="7" rx="3.5" fill="#e6caff" fill-opacity="0.8"/>
+    <rect x="20" y="188" width="84" height="8" rx="4" fill="#ffffff" fill-opacity="0.22"/>
+  </g>
+
+  <!-- Center ChromaDB Vector Hub -->
+  <g transform="translate(400, 225)">
+    <circle r="54" fill="#7f40ff" fill-opacity="0.16" filter="url(#glow)"/>
+    <circle r="44" fill="#170e24" stroke="url(#accentGrad)" stroke-width="2.5"/>
+    <circle cx="-12" cy="-12" r="5" fill="#c481ff"/>
+    <circle cx="14" cy="-8" r="4" fill="#9a6bff"/>
+    <circle cx="0" cy="14" r="5.5" fill="#e0b8ff"/>
+    <circle cx="-15" cy="10" r="3.5" fill="#7f40ff"/>
+    <circle cx="16" cy="12" r="3.5" fill="#c481ff"/>
+    <line x1="-12" y1="-12" x2="14" y2="-8" stroke="#c481ff" stroke-opacity="0.6" stroke-width="1.5"/>
+    <line x1="-12" y1="-12" x2="0" y2="14" stroke="#c481ff" stroke-opacity="0.6" stroke-width="1.5"/>
+    <line x1="14" y1="-8" x2="0" y2="14" stroke="#c481ff" stroke-opacity="0.6" stroke-width="1.5"/>
+    <line x1="-15" y1="10" x2="0" y2="14" stroke="#c481ff" stroke-opacity="0.45" stroke-width="1.5"/>
+    <line x1="16" y1="12" x2="14" y2="-8" stroke="#c481ff" stroke-opacity="0.45" stroke-width="1.5"/>
+    <text x="0" y="76" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#d8b8ff" text-anchor="middle" letter-spacing="1.5">RAG · VECTOR DB</text>
+  </g>
+
+  <!-- Right AI Chat & Citation Panel -->
+  <g transform="translate(535, 110)">
+    <rect x="0" y="0" width="195" height="225" rx="14" fill="url(#cardGrad)" stroke="#c481ff" stroke-opacity="0.4" stroke-width="1.5"/>
+    <!-- User Prompt Bubble -->
+    <rect x="38" y="22" width="139" height="36" rx="10" fill="#7f40ff" fill-opacity="0.38" stroke="#c481ff" stroke-opacity="0.5" stroke-width="1"/>
+    <rect x="50" y="34" width="90" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.8"/>
+    <rect x="50" y="44" width="60" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.55"/>
+
+    <!-- AI Response Bubble -->
+    <rect x="18" y="76" width="159" height="86" rx="10" fill="#181024" stroke="#c481ff" stroke-opacity="0.3" stroke-width="1"/>
+    <circle cx="34" cy="94" r="6" fill="url(#accentGrad)"/>
+    <rect x="48" y="90" width="110" height="6" rx="3" fill="#ffffff" fill-opacity="0.72"/>
+    <rect x="30" y="108" width="132" height="6" rx="3" fill="#ffffff" fill-opacity="0.38"/>
+    <rect x="30" y="122" width="116" height="6" rx="3" fill="#ffffff" fill-opacity="0.38"/>
+    <rect x="30" y="138" width="52" height="16" rx="8" fill="#7f40ff" fill-opacity="0.4" stroke="#c481ff" stroke-opacity="0.7" stroke-width="1"/>
+    <text x="56" y="149" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#f0dcff" text-anchor="middle">p. 4</text>
+    <rect x="88" y="138" width="52" height="16" rx="8" fill="#7f40ff" fill-opacity="0.4" stroke="#c481ff" stroke-opacity="0.7" stroke-width="1"/>
+    <text x="114" y="149" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#f0dcff" text-anchor="middle">p. 11</text>
+
+    <!-- Input Bar -->
+    <rect x="18" y="178" width="159" height="28" rx="14" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+    <rect x="32" y="189" width="82" height="5" rx="2.5" fill="#ffffff" fill-opacity="0.3"/>
+    <circle cx="161" cy="192" r="9" fill="url(#accentGrad)"/>
+  </g>
+
+  <!-- Title badge -->
+  <text x="400" y="405" font-family="system-ui, sans-serif" font-size="14" font-weight="500" fill="#b799db" text-anchor="middle" letter-spacing="3">CHAT WITH DOCS · GEMINI API</text>
+</svg>

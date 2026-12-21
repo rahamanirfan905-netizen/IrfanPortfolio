@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="bgGlow2" cx="50%" cy="50%" r="62%">
+      <stop offset="0%" stop-color="#271044" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#110a18" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#0b080c" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="strokeGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#53e8ff"/>
+      <stop offset="48%" stop-color="#c481ff"/>
+      <stop offset="100%" stop-color="#ff6fd8"/>
+    </linearGradient>
+    <linearGradient id="strokeGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7f40ff"/>
+      <stop offset="100%" stop-color="#53e8ff"/>
+    </linearGradient>
+    <filter id="neon" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" rx="18" fill="url(#bgGlow2)"/>
+  <rect x="1" y="1" width="798" height="448" rx="17" fill="none" stroke="#c481ff" stroke-opacity="0.18" stroke-width="2"/>
+
+  <!-- Canvas frame -->
+  <rect x="52" y="38" width="696" height="330" rx="14" fill="#ffffff" fill-opacity="0.025" stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.5"/>
+
+  <!-- Camera live indicator -->
+  <circle cx="80" cy="64" r="5" fill="#4dffb5" filter="url(#neon)"/>
+  <text x="95" y="68" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#a8e6cf" letter-spacing="1.5">HAND TRACKING</text>
+
+  <!-- Flowing luminous air-drawn strokes -->
+  <path d="M125 250 C 175 110, 275 100, 315 215 C 350 315, 435 125, 495 165" fill="none" stroke="url(#strokeGrad1)" stroke-width="9" stroke-linecap="round" filter="url(#neon)"/>
+  <path d="M165 290 C 235 220, 305 320, 390 250 C 430 215, 465 190, 495 165" fill="none" stroke="url(#strokeGrad2)" stroke-width="4" stroke-linecap="round" stroke-opacity="0.85"/>
+
+  <!-- Abstract MediaPipe Hand Landmark Skeleton -->
+  <g transform="translate(515, 165)">
+    <!-- Pinch ring glow -->
+    <circle cx="-20" cy="0" r="24" fill="#ff6fd8" fill-opacity="0.18" filter="url(#neon)"/>
+    <circle cx="-20" cy="0" r="14" fill="none" stroke="#ff9ce6" stroke-width="2" stroke-dasharray="4 3"/>
+
+    <!-- Skeleton bones -->
+    <g stroke="#c481ff" stroke-opacity="0.85" stroke-width="2.5" stroke-linecap="round">
+      <!-- Wrist to palm -->
+      <line x1="36" y1="128" x2="10" y2="86"/>
+      <line x1="36" y1="128" x2="40" y2="76"/>
+      <line x1="36" y1="128" x2="72" y2="82"/>
+      <line x1="36" y1="128" x2="96" y2="96"/>
+      <line x1="10" y1="86" x2="40" y2="76"/>
+      <line x1="40" y1="76" x2="72" y2="82"/>
+      <line x1="72" y1="82" x2="96" y2="96"/>
+
+      <!-- Thumb (pinching toward index) -->
+      <line x1="10" y1="86" x2="-14" y2="54"/>
+      <line x1="-14" y1="54" x2="-20" y2="26"/>
+      <line x1="-20" y1="26" x2="-18" y2="4"/>
+
+      <!-- Index finger (pinching) -->
+      <line x1="40" y1="76" x2="18" y2="38"/>
+      <line x1="18" y1="38" x2="-2" y2="14"/>
+      <line x1="-2" y1="14" x2="-20" y2="0"/>
+
+      <!-- Middle finger -->
+      <line x1="72" y1="82" x2="74" y2="34"/>
+      <line x1="74" y1="34" x2="70" y2="-4"/>
+
+      <!-- Ring finger -->
+      <line x1="96" y1="96" x2="106" y2="52"/>
+      <line x1="106" y1="52" x2="108" y2="18"/>
+
+      <!-- Pinky finger -->
+      <line x1="96" y1="96" x2="128" y2="76"/>
+      <line x1="128" y1="76" x2="140" y2="50"/>
+    </g>
+
+    <!-- Landmark nodes -->
+    <g fill="#53e8ff">
+      <circle cx="36" cy="128" r="5"/>
+      <circle cx="10" cy="86" r="4"/>
+      <circle cx="40" cy="76" r="4"/>
+      <circle cx="72" cy="82" r="4"/>
+      <circle cx="96" cy="96" r="4"/>
+      <circle cx="-14" cy="54" r="3.5"/>
+      <circle cx="-20" cy="26" r="3.5"/>
+      <circle cx="18" cy="38" r="3.5"/>
+      <circle cx="-2" cy="14" r="3.5"/>
+      <circle cx="74" cy="34" r="3.5"/>
+      <circle cx="70" cy="-4" r="4.5" fill="#c481ff"/>
+      <circle cx="106" cy="52" r="3.5"/>
+      <circle cx="108" cy="18" r="4.5" fill="#c481ff"/>
+      <circle cx="128" cy="76" r="3.5"/>
+      <circle cx="140" cy="50" r="4" fill="#c481ff"/>
+    </g>
+    <!-- Active pinch fingertip node -->
+    <circle cx="-20" cy="0" r="6" fill="#ff6fd8" stroke="#ffffff" stroke-width="1.5"/>
+  </g>
+
+  <!-- Minimalist floating toolbar -->
+  <g transform="translate(260, 314)">
+    <rect x="0" y="0" width="280" height="40" rx="20" fill="#170f23" fill-opacity="0.9" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1"/>
+    <circle cx="30" cy="20" r="9" fill="#53e8ff"/>
+    <circle cx="58" cy="20" r="9" fill="#c481ff" stroke="#ffffff" stroke-width="1.5"/>
+    <circle cx="86" cy="20" r="9" fill="#ff6fd8"/>
+    <circle cx="114" cy="20" r="9" fill="#7f40ff"/>
+    <line x1="140" y1="10" x2="140" y2="30" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1"/>
+    <rect x="156" y="13" width="28" height="14" rx="7" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="194" y="13" width="28" height="14" rx="7" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="232" y="13" width="32" height="14" rx="7" fill="url(#strokeGrad2)"/>
+  </g>
+
+  <text x="400" y="405" font-family="system-ui, sans-serif" font-size="14" font-weight="500" fill="#b799db" text-anchor="middle" letter-spacing="3">AIR DRAW v2.3 · MEDIAPIPE</text>
+</svg>
