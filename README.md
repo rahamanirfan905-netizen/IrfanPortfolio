@@ -54,5 +54,3 @@ npx tsc -b && npx vite build --mode gh-pages
 ## Credits & License
 
 Built on top of the open-source portfolio template by [Moncy Yohannan (`MoncyDev/Portfolio-Website`)](https://github.com/MoncyDev/Portfolio-Website). See [LICENSE](LICENSE) for details.
-
-> **Note:** The original template uses `gsap-trial` plugins, which are intended for learning/evaluation rather than commercial production use. For official GSAP plugins, refer to https://gsap.com/docs/v3/Installation/.
